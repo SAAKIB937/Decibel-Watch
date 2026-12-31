@@ -1,0 +1,6 @@
+{
+  "name": "Decibel Watch",
+  "description": "Professional CCTV monitoring system with real-time audio analysis, car honk detection, and decibel measurement.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

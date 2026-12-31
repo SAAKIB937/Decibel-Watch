@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 22% 3.5%;
+    --foreground: 0 0% 98%;
+    --card: 150 18% 6.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 150 18% 6.5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 152 76% 42%;
+    --primary-foreground: 150 30% 4%;
+    --secondary: 150 12% 11%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 150 12% 11%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 152 76% 42%;
+    --accent-foreground: 150 30% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 12% 16%;
+    --input: 150 12% 18%;
+    --ring: 152 76% 42%;
+    --radius: 0.75rem;
+    --success: 152 76% 46%;
+    --warning: 38 92% 50%;
+    --info: 185 78% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    background-color: #070b09;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-[#070b09] text-foreground font-sans antialiased selection:bg-emerald-500 selection:text-black;
+  }
+}
+
+@layer components {
+  .dw-surface {
+    @apply bg-card/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)];
+  }
+
+  .dw-surface-interactive {
+    @apply bg-card/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-all duration-200 hover:border-emerald-500/35;
+  }
+
+  .dw-pill-cta {
+    @apply inline-flex items-center gap-2 rounded-full bg-white text-black font-semibold transition-all duration-200 hover:bg-zinc-100 hover:shadow-[0_0_24px_rgba(16,185,129,0.45)] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .dw-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .cctv-scan {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cctv-scan::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(52, 211, 153, 0.65), transparent);
+    animation: scan 2.8s linear infinite;
+  }
+
+  .db-meter {
+    background: linear-gradient(90deg,
+      hsl(152, 76%, 46%) 0%,
+      hsl(152, 76%, 46%) 60%,
+      hsl(38, 92%, 50%) 60%,
+      hsl(38, 92%, 50%) 80%,
+      hsl(0, 84%, 60%) 80%);
+  }
+
+  .alert-pulse {
+    animation: pulse-alert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes pulse-alert {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 22px 0 rgba(239, 68, 68, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cctv-scan::after,
+  .alert-pulse {
+    animation: none;
+  }
+}
